@@ -1,0 +1,27 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "mode_mgr.c"
+        "storage.c"
+        "fatdir.c"
+        "disk_check.c"
+        "usb_app.c"
+        "mic_stream.c"
+        "msc_flash.c"
+        "player.c"
+        "status_led.c"
+        "wav.c"
+        "wav_select.c"
+        "pcm_conv.c"
+        "pcm_ring.c"
+    INCLUDE_DIRS "."
+    REQUIRES
+        fatfs
+        nvs_flash
+        esp_partition
+        esp_driver_gpio
+        esp_driver_rmt
+        esp_driver_usb_serial_jtag
+        usb_device_uac
+        espressif__tinyusb
+)

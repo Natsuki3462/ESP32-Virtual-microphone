@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------------------
+# ESP32-S3 N8R8 虚拟 USB 麦克风 —— 默认配置
+# 说明：只保留与本项目相关的项；其余用 IDF 默认值
+# ---------------------------------------------------------------------------
+
+# 目标与 Flash
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# 分区表（自定义）
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
+
+# 主频 / RTOS
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+
+# PSRAM：本方案不需要，保持关闭可减少启动失败风险
+# （若确认板载为 8MB Octal PSRAM 且需要更大缓冲，可自行打开 CONFIG_SPIRAM）
+
+# FATFS：长文件名（手机/电脑拖进去的中文名也能显示）
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_MAX_LFN=255
+CONFIG_FATFS_VOLUME_COUNT=2
+# 512 字节扇区：与普通 U 盘一致，Windows/macOS/Android 兼容性最好
+# （驱动侧 FF_MIN_SS=512、FF_MAX_SS=4096，两种都能挂载）
+CONFIG_FATFS_SECTOR_512=y
+
+# 日志
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_MAXIMUM_LEVEL_INFO=y
+
+# 控制台：只用 UART0。
+# 关键：ESP32-S3 的 USB-Serial-JTAG 与 TinyUSB 共用同一个 USB PHY，
+# 二级控制台一旦初始化就会把 PHY 占住，导致设备模式枚举不出来。
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+# CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG is not set
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# 主任务栈
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144
+
+# ---------------------------------------------------------------------------
+# usb_device_uac 组件
+# ---------------------------------------------------------------------------
+# 只做麦克风：0 个扬声器通道
+CONFIG_UAC_SPEAKER_CHANNEL_NUM=0
+CONFIG_UAC_MIC_CHANNEL_NUM=1
+CONFIG_UAC_SAMPLE_RATE=48000
+CONFIG_UAC_BIT_RESOLUTION_16=y
+CONFIG_UAC_MIC_INTERVAL_MS=10
+CONFIG_UAC_TINYUSB_TASK_PRIORITY=5
+CONFIG_UAC_MIC_TASK_PRIORITY=5
+
+# USB 身份（麦克风用 PID，U 盘模式自动用 PID+1）
+# 换成你自己的厂商名/序列号不会影响功能，PC/手机只按 VID/PID 认设备
+CONFIG_UAC_TUSB_VID=0x303A
+CONFIG_UAC_TUSB_PID=0x8000
+CONFIG_UAC_TUSB_MANUFACTURER="ESP32-Audio"
+CONFIG_UAC_TUSB_PRODUCT="ESP32-S3 USB Mic"
+CONFIG_UAC_TUSB_SERIAL_NUM="S3MIC0001"
+CONFIG_TINYUSB_RHPORT_FS=y

@@ -1,0 +1,14 @@
+# 二进制文件：不允许任何换行/编码转换（否则 bin 会被 git 改坏）
+*.bin binary
+*.wav binary
+*.elf binary
+
+# 文本：仓库内统一存 LF；Windows 脚本与盘内 README 检出为 CRLF
+* text=auto
+*.ps1 text eol=crlf
+*.TXT text eol=crlf
+*.csv text eol=crlf
+*.md text eol=lf
+*.py text eol=lf
+*.c text eol=lf
+*.h text eol=lf

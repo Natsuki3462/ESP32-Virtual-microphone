@@ -1,0 +1,5 @@
+--flash_mode dio --flash_freq 80m --flash_size 8MB
+0x0     bootloader.bin
+0x8000  partition-table.bin
+0x10000 esp32s3_usb_mic.bin
+0x300000 storage.bin
