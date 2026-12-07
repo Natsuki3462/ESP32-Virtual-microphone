@@ -1,6 +1,11 @@
 # 第三方组件与许可证
 
-本仓库自有的代码（`firmware/main/`、`host_test/`、`tools/`、`docs/`）以 MIT 许可证发布，见 `LICENSE`。
+本仓库自有的代码（`firmware/main/`、`host_test/`、`tools/`、`docs/`）以 **MIT** 许可证发布，
+全文见 [`LICENSE`](LICENSE)。
+
+> 注意：`LICENSE` 里只放纯 MIT 文本，不要往里加别的内容 —— GitHub 按整篇文本匹配许可证类型，
+> 掺入其他段落会让仓库侧的许可证徽标变成 "Other"。第三方说明就写在本文件里。
+
 下面这些组件来自第三方，按各自许可证使用。
 
 ## 1. usb_device_uac（`firmware/components/usb_device_uac/`）
